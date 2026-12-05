@@ -25,7 +25,7 @@ type ConfigOptions = {
 
 /** 创建构建配置，支持自定义 API 地址和开发服务器选项 */
 export const createConfig = ({
-  apiOrigin = 'https://api.happy-pet.fun',
+  apiOrigin = process.env.API_ORIGIN || 'https://api.happy-pet.fun',
   devServer,
 }: ConfigOptions = {}): Configuration => ({
   mode: dev ? 'development' : 'production',

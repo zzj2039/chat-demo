@@ -1,0 +1,12 @@
+services:
+  chat-demo:
+    image: ghcr.io/zzj2039/chat-demo:latest
+    build:
+      context: .
+      args:
+        # 留空则用 rspack.config.ts 里的默认地址
+        API_ORIGIN: ${API_ORIGIN:-}
+    container_name: chat-demo
+    ports:
+      - "8080:80"
+    restart: unless-stopped
